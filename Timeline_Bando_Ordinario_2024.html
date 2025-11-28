@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline Bando Ordinario 2024 - Servizio Civile Universale</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: #f5f5f5;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 35px;
+            text-align: center;
+            border-bottom: 4px solid #3498db;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .header p {
+            font-size: 1em;
+            opacity: 0.95;
+            margin: 5px 0;
+        }
+
+        .period-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 0.95em;
+            margin-top: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .timeline-container {
+            padding: 40px;
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 35px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #3498db 0%, #95a5a6 100%);
+        }
+
+        .timeline-item {
+            margin-bottom: 32px;
+            margin-left: 90px;
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -62px;
+            top: 0;
+            width: 32px;
+            height: 32px;
+            background: white;
+            border: 3px solid #bdc3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            transform: scale(1.2);
+            box-shadow: 0 0 12px rgba(52, 152, 219, 0.4);
+        }
+
+        .timeline-item.start .timeline-dot {
+            border-color: #f1c40f;
+            background: #f1c40f;
+        }
+
+        .timeline-item.end .timeline-dot {
+            border-color: #f1c40f;
+            background: #f1c40f;
+        }
+
+        .timeline-item.formazione .timeline-dot {
+            border-color: #e74c3c;
+            background: #e74c3c;
+        }
+
+        .timeline-item.monitoraggio .timeline-dot {
+            border-color: #9b59b6;
+            background: #9b59b6;
+        }
+
+        .timeline-item.presenze .timeline-dot {
+            border-color: #3498db;
+            background: #3498db;
+        }
+
+        .timeline-content {
+            background: #f9f9f9;
+            padding: 18px;
+            border-radius: 6px;
+            border-left: 4px solid #bdc3c7;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .timeline-item.start .timeline-content {
+            border-left-color: #f1c40f;
+            background: #fffbf0;
+        }
+
+        .timeline-item.end .timeline-content {
+            border-left-color: #f1c40f;
+            background: #fffbf0;
+        }
+
+        .timeline-item.formazione .timeline-content {
+            border-left-color: #e74c3c;
+            background: #ffe8e8;
+        }
+
+        .timeline-item.monitoraggio .timeline-content {
+            border-left-color: #9b59b6;
+            background: #f7ebff;
+        }
+
+        .timeline-item.presenze .timeline-content {
+            border-left-color: #3498db;
+            background: #ebf5ff;
+        }
+
+        .timeline-item:hover .timeline-content {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateX(4px);
+        }
+
+        .timeline-date {
+            font-size: 0.85em;
+            color: #3498db;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .timeline-title {
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 6px;
+        }
+
+        .timeline-description {
+            font-size: 0.9em;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .timeline-link {
+            display: inline-block;
+            padding: 6px 14px;
+            background: #ecf0f1;
+            color: #2c3e50;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid #bdc3c7;
+            margin-top: 8px;
+        }
+
+        .timeline-link:hover {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .legend-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .legend-dot.yellow { background: #f1c40f; }
+        .legend-dot.red { background: #e74c3c; }
+        .legend-dot.purple { background: #9b59b6; }
+        .legend-dot.blue { background: #3498db; }
+
+        .footer {
+            background: #ecf0f1;
+            padding: 20px 40px;
+            text-align: center;
+            font-size: 0.85em;
+            color: #7f8c8d;
+            border-top: 1px solid #bdc3c7;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; }
+            .timeline-item { page-break-inside: avoid; }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.5em; }
+            .timeline-container { padding: 25px; }
+            .timeline-item { margin-left: 70px; }
+            .timeline::before { left: 25px; }
+            .timeline-dot { left: -52px; width: 28px; height: 28px; font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Timeline BANDO ORDINARIO 2024</h1>
+            <p>Operatori Volontari</p>
+            <p>Servizio Civile Universale</p>
+            <div class="period-badge">📅 23 settembre 2025 - 22 settembre 2026</div>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline">
+                <div class="timeline-item start">
+                    <div class="timeline-dot">🟡</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">23 SET 2025</div>
+                        <div class="timeline-title">Avvio in servizio Operatori Volontari</div>
+                        <div class="timeline-description">Bando 2024 — inizio attività</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">24 SET 2025</div>
+                        <div class="timeline-title">Trasmissione dichiarazione avvio</div>
+                        <a href="https://forms.gle/gc3zeLM3KmTbnUfY7" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">28 SET 2025</div>
+                        <div class="timeline-title">Caricamento documenti avvio</div>
+                        <a href="https://forms.gle/Z3YZT3KiWwt8k99a7" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">03 OTT 2025</div>
+                        <div class="timeline-title">Trasmissione presenze — SETTEMBRE 2025</div>
+                        <a href="https://forms.gle/V9DCamoEGAbSJ7R28" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item formazione">
+                    <div class="timeline-dot">🔴</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">23 OTT 2025</div>
+                        <div class="timeline-title">Termine Formazione Generale</div>
+                        <div class="timeline-description">Trasmissione della documentazione relativa alla Formazione Generale</div>
+                        <a href="https://forms.gle/QudpokwwQUUGTXkU6" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">03 NOV 2025</div>
+                        <div class="timeline-title">Trasmissione presenze — OTTOBRE 2025</div>
+                        <a href="https://forms.gle/V9DCamoEGAbSJ7R28" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item formazione">
+                    <div class="timeline-dot">🔴</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">22 NOV 2025</div>
+                        <div class="timeline-title">Termine Formazione Specifica</div>
+                        <div class="timeline-description">Trasmissione della documentazione relativa alla Formazione Specifica</div>
+                        <a href="https://forms.gle/YL42y28BivNRQq7S6" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">03 DIC 2025</div>
+                        <div class="timeline-title">Trasmissione presenze — NOVEMBRE 2025</div>
+                        <a href="https://forms.gle/V9DCamoEGAbSJ7R28" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item monitoraggio">
+                    <div class="timeline-dot">🟣</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">23 DIC 2025</div>
+                        <div class="timeline-title">Scadenza monitoraggio 3° mese</div>
+                        <div class="timeline-description">OLP e Operatori Volontari</div>
+                        <a href="https://forms.gle/gUEgLfkotBcSaX8z5" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">03 GEN 2026</div>
+                        <div class="timeline-title">Trasmissione presenze — DICEMBRE 2025</div>
+                        <a href="https://forms.gle/V9DCamoEGAbSJ7R28" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">03 FEB 2026</div>
+                        <div class="timeline-title">Trasmissione presenze — GENNAIO 2026</div>
+                        <a href="https://forms.gle/V9DCamoEGAbSJ7R29" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">03 MAR 2026</div>
+                        <div class="timeline-title">Trasmissione presenze — FEBBRAIO 2026</div>
+                        <a href="https://forms.gle/V9DCamoEGAbSJ7R30" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">03 APR 2026</div>
+                        <div class="timeline-title">Trasmissione presenze — MARZO 2026</div>
+                        <a href="https://forms.gle/V9DCamoEGAbSJ7R31" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">03 MAG 2026</div>
+                        <div class="timeline-title">Trasmissione presenze — APRILE 2026</div>
+                        <a href="https://forms.gle/V9DCamoEGAbSJ7R28" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">03 GIU 2026</div>
+                        <div class="timeline-title">Trasmissione presenze — MAGGIO 2026</div>
+                        <a href="https://forms.gle/V9DCamoEGAbSJ7R29" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">03 LUG 2026</div>
+                        <div class="timeline-title">Trasmissione presenze — GIUGNO 2026</div>
+                        <a href="https://forms.gle/V9DCamoEGAbSJ7R30" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">03 AGO 2026</div>
+                        <div class="timeline-title">Trasmissione presenze — LUGLIO 2026</div>
+                        <a href="https://forms.gle/V9DCamoEGAbSJ7R31" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item monitoraggio">
+                    <div class="timeline-dot">🟣</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">19 AGO 2026</div>
+                        <div class="timeline-title">Scadenza monitoraggio 7° mese</div>
+                        <div class="timeline-description">OLP e Operatori Volontari</div>
+                        <a href="https://forms.gle/3Ez9LpSdQbXjvNGd6" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item presenze">
+                    <div class="timeline-dot">📅</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">03 SET 2026</div>
+                        <div class="timeline-title">Trasmissione presenze — AGOSTO 2026</div>
+                        <a href="https://forms.gle/V9DCamoEGAbSJ7R32" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+
+                <div class="timeline-item end">
+                    <div class="timeline-dot">🟡</div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">22 SET 2026</div>
+                        <div class="timeline-title">Fine servizio Operatori Volontari</div>
+                        <div class="timeline-description">Trasmissione presenze SETTEMBRE 2026 e monitoraggio finale OLP e Operatori Volontari</div>
+                        <a href="https://forms.gle/V9DCamoEGAbSJ7R33" class="timeline-link" target="_blank">📋 Compila modulo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot yellow"></div>
+                    <span><strong>🟡</strong> Avvio/Fine Servizio</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot red"></div>
+                    <span><strong>🔴</strong> Formazione</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot blue"></div>
+                    <span><strong>📅</strong> Trasmissione Presenze</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot purple"></div>
+                    <span><strong>🟣</strong> Monitoraggio</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Scadenzario interattivo - Servizio Civile Universale | Stampabile come PDF
+        </div>
+    </div>
+</body>
+</html>
